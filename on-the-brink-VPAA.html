@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On the Brink — Visual, Performing & Applied Arts Edition</title>
+<style>
+/* ===================== THEME (VPAA = violet) ===================== */
+:root{--navy:#0F172A;--navy2:#1E293B;--acc:#8B5CF6;--acc2:#A78BFA;--ink:#0F172A;
+  --mute:#64748B;--line:#E2E8F0;--bg:#F1F5F9;--card:#FFFFFF;--good:#16A34A;--bad:#DC2626;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;}
+.app{max-width:880px;margin:0 auto;padding:0 16px 60px;}
+h1,h2,h3{line-height:1.2;}
+header{background:var(--navy);color:#fff;border-radius:0 0 16px 16px;padding:20px 20px 16px;}
+.chip{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:4px 11px;border-radius:20px;}
+header h1{font-size:25px;margin:10px 0 4px;}header p{margin:0;color:#CBD5E1;font-size:15px;}
+.bar{height:8px;background:#334155;border-radius:6px;margin-top:14px;overflow:hidden;}
+.bar>i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s;}
+.stepname{font-size:12px;color:#94A3B8;margin-top:6px;letter-spacing:1px;}
+.step{display:none;animation:f .25s ease;}.step.on{display:block;}
+@keyframes f{from{opacity:0;transform:translateY(6px);}to{opacity:1;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);}
+h2{font-size:22px;margin:4px 0 8px;}.lead{font-size:16px;}.muted{color:var(--mute);}
+.ey{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--acc);text-transform:uppercase;}
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.vchip{background:#F3E8FF;color:#6B21A8;border:1px solid #E4CCFF;border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer;}
+.vchip b{display:block;}.vchip small{display:none;font-weight:400;}.vchip.open small{display:block;margin-top:3px;}
+.tech{border-left:4px solid var(--acc);background:#FAF5FF;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14.5px;}
+/* studio */
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;}
+.controls label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px;}
+.opts{display:flex;flex-wrap:wrap;gap:7px;}
+.opts button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-size:14px;cursor:pointer;}
+.opts button.on{background:var(--acc);color:#fff;border-color:var(--acc);}
+.opts button.sym{font-size:20px;padding:5px 10px;}
+#slogan{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:10px;font-size:15px;font-family:inherit;}
+/* poster preview */
+.poster{aspect-ratio:3/4;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.25);position:relative;overflow:hidden;}
+.poster .tag{position:absolute;top:12px;left:0;right:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;}
+.poster .sym{font-size:84px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));}
+.poster .slogan{font-family:Georgia,serif;font-weight:800;font-size:26px;margin-top:14px;text-shadow:0 2px 8px rgba(0,0,0,.35);}
+textarea{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:15px;font-family:inherit;resize:vertical;}
+.frames{font-size:13.5px;color:var(--mute);margin-top:8px;}.frames b{color:var(--ink);}
+.saved{font-size:13px;color:var(--good);margin-top:6px;height:16px;}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+.btn{border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;}
+.btn.primary{background:var(--acc);color:#fff;}.btn.primary:disabled{opacity:.4;cursor:not-allowed;}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);}
+.done{text-align:center;}.done .big{font-size:46px;}
+.checklist{text-align:left;max-width:520px;margin:14px auto 0;}.checklist li{margin-bottom:6px;}
+@media(max-width:620px){.studio{grid-template-columns:1fr;}}
+@media print{.btn{display:none;}.step{display:block!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="chip">VISUAL, PERFORMING &amp; APPLIED ARTS LENS</span>
+    <h1>On the Brink — Design the Message</h1>
+    <p>Cold War history, through a VPAA lens: study propaganda, then design a poster and defend your choices.</p>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stepname" id="stepname"></div>
+  </header>
+
+  <!-- 0 BRIEF -->
+  <section class="step on">
+    <div class="card">
+      <div class="ey">Mission brief</div>
+      <h2>Both sides fought with images</h2>
+      <p class="lead">The Cold War wasn't only missiles — it was a battle of <strong>messages</strong>. Posters, films, and symbols tried to shape how people felt. A VPAA thinker asks: <strong>how do design choices send a message to an audience?</strong></p>
+      <p class="muted">You'll learn a few propaganda techniques, design your own Cold War poster, and write an artist statement.</p>
+      <div class="ey" style="margin-top:14px;">Key words — tap to define</div>
+      <div class="vocab" id="vocab"></div>
+    </div>
+    <div class="row"><span></span><button class="btn primary" onclick="go(1)">Study the techniques →</button></div>
+  </section>
+
+  <!-- 1 TECHNIQUES -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Read like a designer</div>
+      <h2>How propaganda works</h2>
+      <p class="muted">Designers use a few repeating moves. Watch for them.</p>
+      <div class="tech"><strong>Symbolism:</strong> a single image (a dove, a rocket, a shield) stands for a big idea like peace, progress, or safety.</div>
+      <div class="tech"><strong>Color &amp; mood:</strong> red can mean danger or power; blue can feel calm and trustworthy; bright colors feel hopeful.</div>
+      <div class="tech"><strong>Slogan:</strong> a short, bold phrase that's easy to remember and repeat.</div>
+      <div class="tech"><strong>Audience:</strong> every choice is aimed at making a specific group feel a specific way.</div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(0)">← Back</button><button class="btn primary" onclick="go(2)">Open the studio →</button></div>
+  </section>
+
+  <!-- 2 STUDIO -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Design studio</div>
+      <h2>Build your poster</h2>
+      <div class="studio">
+        <div class="controls">
+          <label>1 · Topic</label>
+          <div class="opts" id="topic"></div>
+          <label>2 · Color &amp; mood</label>
+          <div class="opts" id="theme"></div>
+          <label>3 · Symbol</label>
+          <div class="opts" id="symbol"></div>
+          <label>4 · Slogan</label>
+          <input id="slogan" maxlength="40" placeholder="e.g., Reach for the stars" oninput="draw()">
+        </div>
+        <div>
+          <div class="poster" id="poster">
+            <div class="tag" id="pTag">THE SPACE RACE</div>
+            <div class="sym" id="pSym">🚀</div>
+            <div class="slogan" id="pSlogan">Reach for the stars</div>
+          </div>
+          <p class="muted" style="font-size:12.5px;text-align:center;margin-top:8px;">Live preview — change any choice to update.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(1)">← Back</button><button class="btn primary" onclick="go(3)">Write artist statement →</button></div>
+  </section>
+
+  <!-- 3 STATEMENT -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Your product</div>
+      <h2>Artist statement</h2>
+      <p class="muted">Explain your poster: what message is it sending, to whom, and how do your symbol, color, and slogan work together?</p>
+      <textarea id="resp" placeholder="My poster is about… I chose the symbol/color/slogan because…"></textarea>
+      <div class="frames"><b>Sentence frames:</b> “My poster sends the message that…” · “I chose the color ___ because it feels…” · “The symbol ___ stands for…” · “My audience is ___ and I want them to feel…”</div>
+      <div class="saved" id="saved"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(2)">← Back</button><button class="btn primary" onclick="finish()">Finish →</button></div>
+  </section>
+
+  <!-- 4 DONE -->
+  <section class="step">
+    <div class="card done">
+      <div class="big">🎨</div>
+      <h2>Poster designed</h2>
+      <p class="muted">You turned history into a designed message and explained your creative choices — that's the VPAA lens.</p>
+      <ul class="checklist">
+        <li>✅ Studied propaganda techniques</li>
+        <li>✅ Designed a poster for an audience</li>
+        <li>✅ Defended your symbol, color, and slogan choices</li>
+      </ul>
+      <p class="muted" style="margin-top:14px;"><strong>VPAA careers that do this:</strong> graphic designer, art director, animator, museum curator, filmmaker, game designer.</p>
+      <div class="row" style="justify-content:center;gap:12px;">
+        <button class="btn ghost" onclick="window.print()">🖨 Print / save my poster &amp; statement</button>
+        <button class="btn primary" onclick="go(0)">↺ Start over</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const VOCAB=[
+ ["propaganda","Media designed to push a particular message or feeling."],
+ ["symbolism","Using an image to stand for a bigger idea."],
+ ["composition","How the parts of a design are arranged."],
+ ["audience","The specific group a message is made for."],
+ ["slogan","A short, memorable phrase that carries the message."]
+];
+const TOPICS=[["The Space Race","THE SPACE RACE"],["The Berlin Wall","THE BERLIN WALL"],["The Arms Race","THE ARMS RACE"],["A Call for Peace","A CALL FOR PEACE"]];
+const THEMES=[["Red alert","linear-gradient(160deg,#7F1D1D,#DC2626)"],["Patriotic","linear-gradient(160deg,#1E3A8A,#2563EB)"],["Hopeful","linear-gradient(160deg,#065F46,#10B981)"],["Bold","linear-gradient(160deg,#111827,#F59E0B)"]];
+const SYMS=["🚀","🕊️","🛡️","🌍","✊","⭐","☢️","🤝"];
+let state={tag:"THE SPACE RACE",bg:THEMES[0][1],sym:"🚀"};
+
+const vc=document.getElementById("vocab");
+VOCAB.forEach(v=>{const s=document.createElement("span");s.className="vchip";
+ s.innerHTML="<b>"+v[0]+"</b><small>"+v[1]+"</small>";s.onclick=()=>s.classList.toggle("open");vc.appendChild(s);});
+
+function mkOpts(mountId,arr,render,extraClass){
+ const m=document.getElementById(mountId);
+ arr.forEach((a,i)=>{const b=document.createElement("button");if(extraClass)b.className=extraClass;
+  b.textContent=Array.isArray(a)?a[0]:a;if(i===0)b.classList.add("on");
+  b.onclick=()=>{[...m.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");render(a);draw();};
+  m.appendChild(b);});
+}
+mkOpts("topic",TOPICS,a=>state.tag=a[1]);
+mkOpts("theme",THEMES,a=>state.bg=a[1]);
+mkOpts("symbol",SYMS,a=>state.sym=a,"sym");
+
+function draw(){
+ const p=document.getElementById("poster");
+ p.style.background=state.bg;
+ document.getElementById("pTag").textContent=state.tag;
+ document.getElementById("pSym").textContent=state.sym;
+ const sl=document.getElementById("slogan").value.trim();
+ document.getElementById("pSlogan").textContent=sl||"Your slogan here";
+}
+draw();
+
+const resp=document.getElementById("resp");const KEY="otb_vpaa_resp";
+resp.value=localStorage.getItem(KEY)||"";
+resp.addEventListener("input",()=>{localStorage.setItem(KEY,resp.value);
+ const s=document.getElementById("saved");s.textContent="✓ Saved";setTimeout(()=>s.textContent="",1200);});
+
+const steps=document.querySelectorAll(".step");const N=steps.length;
+const names=["Mission brief","Techniques","Design studio","Artist statement","Complete"];
+const fill=document.getElementById("fill"),stepname=document.getElementById("stepname");
+function go(i){steps.forEach((s,n)=>s.classList.toggle("on",n===i));
+ fill.style.width=((i+1)/N*100)+"%";stepname.textContent="Step "+(i+1)+" of "+N+" · "+names[i];
+ window.scrollTo({top:0,behavior:"smooth"});}
+function finish(){if(resp.value.trim().length<10){alert("Write your artist statement first 🙂");return;}go(4);}
+go(0);
+</script>
+</body>
+</html>

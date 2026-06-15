@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On the Brink — Education, Liberal Arts & Human Services Edition</title>
+<style>
+/* ===================== THEME (EDLA = amber) ===================== */
+:root{--navy:#0F172A;--navy2:#1E293B;--acc:#D97706;--acc2:#F59E0B;--ink:#0F172A;
+  --mute:#64748B;--line:#E2E8F0;--bg:#F1F5F9;--card:#FFFFFF;--good:#16A34A;--bad:#DC2626;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;}
+.app{max-width:880px;margin:0 auto;padding:0 16px 60px;}
+h1,h2,h3{line-height:1.2;}
+header{background:var(--navy);color:#fff;border-radius:0 0 16px 16px;padding:20px 20px 16px;}
+.chip{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:4px 11px;border-radius:20px;}
+header h1{font-size:25px;margin:10px 0 4px;}header p{margin:0;color:#CBD5E1;font-size:15px;}
+.bar{height:8px;background:#334155;border-radius:6px;margin-top:14px;overflow:hidden;}
+.bar>i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s;}
+.stepname{font-size:12px;color:#94A3B8;margin-top:6px;letter-spacing:1px;}
+.step{display:none;animation:f .25s ease;}.step.on{display:block;}
+@keyframes f{from{opacity:0;transform:translateY(6px);}to{opacity:1;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);}
+h2{font-size:22px;margin:4px 0 8px;}.lead{font-size:16px;}.muted{color:var(--mute);}
+.ey{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--acc);text-transform:uppercase;}
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.vchip{background:#FEF3C7;color:#92400E;border:1px solid #FCD9A0;border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer;}
+.vchip b{display:block;}.vchip small{display:none;font-weight:400;}.vchip.open small{display:block;margin-top:3px;}
+/* voices */
+.voice{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;cursor:pointer;background:#fff;transition:.15s;}
+.voice:hover{border-color:var(--acc2);}
+.voice .who{font-weight:800;font-size:15px;}
+.voice .where{font-size:12.5px;color:var(--mute);}
+.voice .story{display:none;margin-top:10px;font-size:15px;font-style:italic;border-left:4px solid var(--acc);padding-left:12px;}
+.voice.open .story{display:block;}
+.voice .read{font-size:12.5px;color:var(--acc);font-weight:700;margin-top:8px;}
+.voice.open .read{display:none;}
+/* questions */
+.q{margin-top:16px;}.q p{font-weight:600;margin:0 0 8px;}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;margin-bottom:8px;font-size:15px;cursor:pointer;transition:.15s;}
+.opt:hover{border-color:var(--acc2);}
+.opt.correct{border-color:var(--good);background:#F0FDF4;}.opt.wrong{border-color:var(--bad);background:#FEF2F2;}
+.fb{font-size:14px;margin-top:4px;display:none;}.fb.show{display:block;}.fb.ok{color:var(--good);}.fb.no{color:var(--bad);}
+textarea{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:15px;font-family:inherit;resize:vertical;}
+.frames{font-size:13.5px;color:var(--mute);margin-top:8px;}.frames b{color:var(--ink);}
+.saved{font-size:13px;color:var(--good);margin-top:6px;height:16px;}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+.btn{border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;}
+.btn.primary{background:var(--acc);color:#fff;}.btn.primary:disabled{opacity:.4;cursor:not-allowed;}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);}
+.done{text-align:center;}.done .big{font-size:46px;}
+.checklist{text-align:left;max-width:520px;margin:14px auto 0;}.checklist li{margin-bottom:6px;}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.pick button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:13.5px;cursor:pointer;}
+.pick button.on{background:var(--acc);color:#fff;border-color:var(--acc);}
+@media print{.btn{display:none;}.step{display:block!important;}.voice .story{display:block!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="chip">EDUCATION, LIBERAL ARTS &amp; HUMAN SERVICES LENS</span>
+    <h1>On the Brink — Voices of the Cold War</h1>
+    <p>Cold War history, through an EDLA lens: understand the people behind the events, then advocate for them.</p>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stepname" id="stepname"></div>
+  </header>
+
+  <!-- 0 BRIEF -->
+  <section class="step on">
+    <div class="card">
+      <div class="ey">Mission brief</div>
+      <h2>Behind every decision are real people</h2>
+      <p class="lead">Leaders made the headlines — but families, soldiers, and children lived the consequences. An EDLA thinker asks: <strong>who was affected, what did they need, and whose voice is missing?</strong></p>
+      <p class="muted">You'll read four "voices" from the Cold War, think about human impact, then create an advocacy message or oral-history questions.</p>
+      <div class="ey" style="margin-top:14px;">Key words — tap to define</div>
+      <div class="vocab" id="vocab"></div>
+    </div>
+    <div class="row"><span></span><button class="btn primary" onclick="go(1)">Meet the voices →</button></div>
+  </section>
+
+  <!-- 1 VOICES -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Voices from the era</div>
+      <h2>Tap each card to listen</h2>
+      <p class="muted">These are written from real situations people lived through. Read at least three.</p>
+      <div id="voices"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(0)">← Back</button><button class="btn primary" onclick="go(2)">Next →</button></div>
+  </section>
+
+  <!-- 2 REFLECT -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Understand people</div>
+      <h2>Human impact</h2>
+      <div id="quiz"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(1)">← Back</button><button class="btn primary" id="q-next" disabled onclick="go(3)">Next →</button></div>
+  </section>
+
+  <!-- 3 PRODUCT -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Your product</div>
+      <h2>Advocate or interview</h2>
+      <p class="muted">Choose what to create:</p>
+      <div class="pick" id="pick">
+        <button data-m="ad" class="on">📣 An advocacy message</button>
+        <button data-m="iv">🎙️ Oral-history questions</button>
+      </div>
+      <p class="muted" id="prompt">Write a short message that helps others care about the people affected by this Cold War event.</p>
+      <textarea id="resp" placeholder="Write 3–5 sentences."></textarea>
+      <div class="frames" id="frames"><b>Sentence frames:</b> “People need to know that…” · “We should remember the…” · “One way to help is…”</div>
+      <div class="saved" id="saved"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(2)">← Back</button><button class="btn primary" onclick="finish()">Finish →</button></div>
+  </section>
+
+  <!-- 4 DONE -->
+  <section class="step">
+    <div class="card done">
+      <div class="big">🤝</div>
+      <h2>Voice amplified</h2>
+      <p class="muted">You centered the people behind the history and spoke up for them — that's the EDLA lens.</p>
+      <ul class="checklist">
+        <li>✅ Listened to people affected by the Cold War</li>
+        <li>✅ Analyzed human impact and missing voices</li>
+        <li>✅ Created something to advocate or preserve memory</li>
+      </ul>
+      <p class="muted" style="margin-top:14px;"><strong>EDLA careers that do this:</strong> teacher, social worker, counselor, historian, community organizer, journalist.</p>
+      <div class="row" style="justify-content:center;gap:12px;">
+        <button class="btn ghost" onclick="window.print()">🖨 Print / save my work</button>
+        <button class="btn primary" onclick="go(0)">↺ Start over</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const VOCAB=[
+ ["empathy","Understanding and sharing how another person feels."],
+ ["advocacy","Speaking or acting to support a person, group, or cause."],
+ ["oral history","Recording people's spoken memories to preserve their stories."],
+ ["civilian","A person who is not a soldier — an ordinary member of the public."],
+ ["perspective","The point of view a person has, shaped by their experience."]
+];
+const VOICES=[
+ ["A teenager in Berlin","1961",'"I am sixteen. The wall went up in a single night. My grandmother lives on the other side now. We wave across the wire, but we cannot cross. Overnight, my city — and my family — was cut in two."'],
+ ["A civilian in Korea","1951",'"Our village changed hands three times. We learned to hide when soldiers came — any soldiers. The war between big powers was fought on top of our homes."'],
+ ["A new graduate in the U.S.","1966",'"My draft letter arrived the week after graduation. I did not choose this war. But now I have to leave my family and go fight in a place I have never seen."'],
+ ["A child in Florida","1962",'"At school we practice ‘duck and cover.’ My little brother thinks it is a game. My parents have stopped sleeping. Everyone says the missiles are only ninety miles away."']
+];
+const QS=[
+ {q:"What did the teenager in Berlin most need?",a:["More weapons","To stay connected to family","To win the war"],c:1,
+  ok:"Yes — the human need here is connection and family, not politics.",no:"Re-read the voice — they talk about family being cut off."},
+ {q:"Whose voice is usually MISSING from Cold War headlines?",a:["Presidents and generals","Ordinary families and civilians","Famous spies"],c:1,
+  ok:"Right — everyday people lived the consequences but rarely made the news.",no:"Headlines focus on leaders; the voices here are ordinary people."},
+ {q:"Why does centering these voices matter?",a:["It makes history feel real and builds empathy","It changes the dates","It proves who won"],c:0,
+  ok:"Exactly — understanding people builds empathy and fuller history.",no:"Think about why we listen to personal stories at all."}
+];
+
+const vc=document.getElementById("vocab");
+VOCAB.forEach(v=>{const s=document.createElement("span");s.className="vchip";
+ s.innerHTML="<b>"+v[0]+"</b><small>"+v[1]+"</small>";s.onclick=()=>s.classList.toggle("open");vc.appendChild(s);});
+
+const vm=document.getElementById("voices");
+VOICES.forEach(v=>{const d=document.createElement("div");d.className="voice";
+ d.innerHTML="<div class='who'>"+v[0]+"</div><div class='where'>"+v[1]+"</div><div class='read'>▸ tap to read</div><div class='story'>"+v[2]+"</div>";
+ d.onclick=()=>d.classList.toggle("open");vm.appendChild(d);});
+
+const quiz=document.getElementById("quiz");let answered=0;
+QS.forEach((item,qi)=>{const w=document.createElement("div");w.className="q";
+ let h="<p>"+(qi+1)+". "+item.q+"</p>";item.a.forEach((o,oi)=>h+="<button class='opt' data-q='"+qi+"' data-o='"+oi+"'>"+o+"</button>");
+ h+="<div class='fb' id='fb"+qi+"'></div>";w.innerHTML=h;quiz.appendChild(w);});
+quiz.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;
+ const qi=+b.dataset.q,oi=+b.dataset.o,item=QS[qi],sib=quiz.querySelectorAll(".opt[data-q='"+qi+"']");
+ if([...sib].some(x=>x.classList.contains("correct")))return;
+ const fb=document.getElementById("fb"+qi);fb.classList.add("show");
+ if(oi===item.c){b.classList.add("correct");fb.textContent="✓ "+item.ok;fb.className="fb show ok";}
+ else{b.classList.add("wrong");fb.textContent="✗ "+item.no;fb.className="fb show no";sib[item.c].classList.add("correct");}
+ sib.forEach(x=>x.disabled=true);answered++;
+ if(answered>=QS.length)document.getElementById("q-next").disabled=false;});
+
+/* product mode */
+const pick=document.getElementById("pick"),prompt=document.getElementById("prompt"),frames=document.getElementById("frames");
+pick.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ [...pick.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ if(b.dataset.m==="ad"){prompt.textContent="Write a short message that helps others care about the people affected by this Cold War event.";
+   frames.innerHTML="<b>Sentence frames:</b> “People need to know that…” · “We should remember the…” · “One way to help is…”";}
+ else{prompt.textContent="Write 3–4 questions you would ask someone who lived through this event, to preserve their story.";
+   frames.innerHTML="<b>Sentence frames:</b> “What was it like when…?” · “How did your family…?” · “What do you want people to remember about…?”";}});
+
+const resp=document.getElementById("resp");const KEY="otb_edla_resp";
+resp.value=localStorage.getItem(KEY)||"";
+resp.addEventListener("input",()=>{localStorage.setItem(KEY,resp.value);
+ const s=document.getElementById("saved");s.textContent="✓ Saved";setTimeout(()=>s.textContent="",1200);});
+
+const steps=document.querySelectorAll(".step");const N=steps.length;
+const names=["Mission brief","Voices","Human impact","Your product","Complete"];
+const fill=document.getElementById("fill"),stepname=document.getElementById("stepname");
+function go(i){steps.forEach((s,n)=>s.classList.toggle("on",n===i));
+ fill.style.width=((i+1)/N*100)+"%";stepname.textContent="Step "+(i+1)+" of "+N+" · "+names[i];
+ window.scrollTo({top:0,behavior:"smooth"});}
+function finish(){if(resp.value.trim().length<10){alert("Create your message or questions first 🙂");return;}go(4);}
+go(0);
+</script>
+</body>
+</html>

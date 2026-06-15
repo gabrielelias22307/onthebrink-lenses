@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On the Brink — Business & Government Edition</title>
+<style>
+/* ===================== THEME (BSGV = rose) ===================== */
+:root{--navy:#0F172A;--navy2:#1E293B;--acc:#F43F5E;--acc2:#FB7185;--ink:#0F172A;
+  --mute:#64748B;--line:#E2E8F0;--bg:#F1F5F9;--card:#FFFFFF;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;}
+.app{max-width:880px;margin:0 auto;padding:0 16px 60px;}
+h1,h2,h3{line-height:1.2;}
+header{background:var(--navy);color:#fff;border-radius:0 0 16px 16px;padding:20px 20px 16px;}
+.chip{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:12px;letter-spacing:2px;padding:4px 11px;border-radius:20px;}
+header h1{font-size:25px;margin:10px 0 4px;}
+header p{margin:0;color:#CBD5E1;font-size:15px;}
+.bar{height:8px;background:#334155;border-radius:6px;margin-top:14px;overflow:hidden;}
+.bar>i{display:block;height:100%;width:16%;background:var(--acc);border-radius:6px;transition:width .3s;}
+.stepname{font-size:12px;color:#94A3B8;margin-top:6px;letter-spacing:1px;}
+.step{display:none;animation:f .25s ease;}.step.on{display:block;}
+@keyframes f{from{opacity:0;transform:translateY(6px);}to{opacity:1;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);}
+h2{font-size:22px;margin:4px 0 8px;}.lead{font-size:16px;}.muted{color:var(--mute);}
+.ey{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--acc);text-transform:uppercase;}
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.vchip{background:#FFF1F3;color:#BE123C;border:1px solid #FBCFE0;border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer;}
+.vchip b{display:block;}.vchip small{display:none;color:#9F1239;font-weight:400;}.vchip.open small{display:block;margin-top:3px;}
+/* tension meter */
+.meter{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:13px;font-weight:700;}
+.mtrack{flex:1;height:14px;border-radius:8px;background:#E2E8F0;overflow:hidden;}
+.mtrack>i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#16A34A,#F59E0B,#DC2626);transition:width .4s;}
+/* facts */
+ul.facts{margin:8px 0 0;padding-left:18px;}ul.facts li{margin-bottom:6px;}
+/* option cards */
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;cursor:pointer;transition:.15s;background:#fff;}
+.opt:hover{border-color:var(--acc2);}
+.opt h3{margin:0 0 4px;font-size:16px;}
+.opt .cb{font-size:13px;color:var(--mute);}
+.opt.sel{border-color:var(--acc);background:#FFF1F3;}
+.opt.dim{opacity:.5;}
+.conseq{display:none;border-left:4px solid var(--acc);background:#FFF7F8;border-radius:8px;padding:12px;margin-top:12px;font-size:14.5px;}
+.conseq.show{display:block;}
+textarea{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:15px;font-family:inherit;resize:vertical;}
+.frames{font-size:13.5px;color:var(--mute);margin-top:8px;}.frames b{color:var(--ink);}
+.saved{font-size:13px;color:#16A34A;margin-top:6px;height:16px;}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+.btn{border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;}
+.btn.primary{background:var(--acc);color:#fff;}.btn.primary:disabled{opacity:.4;cursor:not-allowed;}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);}
+.done{text-align:center;}.done .big{font-size:46px;}
+.checklist{text-align:left;max-width:520px;margin:14px auto 0;}.checklist li{margin-bottom:6px;}
+@media print{.btn{display:none;}.step{display:block!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="chip">BUSINESS &amp; GOVERNMENT LENS</span>
+    <h1>On the Brink — Advise the President</h1>
+    <p>Cold War decisions, through a B&amp;G lens: weigh the options, lead the decision, and defend your strategy.</p>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stepname" id="stepname">Step 1 of 6 · Mission brief</div>
+  </header>
+
+  <!-- 0 BRIEF -->
+  <section class="step on">
+    <div class="card">
+      <div class="ey">Mission brief</div>
+      <h2>You are a White House advisor</h2>
+      <p class="lead">Every Cold War crisis forced leaders to choose between bad options. A Business &amp; Government thinker asks: <strong>what are the costs, benefits, and consequences — and what do we recommend?</strong></p>
+      <p class="muted">You'll face two real crises. For each, weigh the options, make the call, and watch the world react on the <strong>tension meter</strong>. Then you'll write an advisory memo.</p>
+      <div class="ey" style="margin-top:14px;">Key words — tap to define</div>
+      <div class="vocab" id="vocab"></div>
+    </div>
+    <div class="row"><span></span><button class="btn primary" onclick="go(1)">Enter the situation room →</button></div>
+  </section>
+
+  <!-- 1 FACTS -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Background briefing</div>
+      <h2>The world in 1962</h2>
+      <ul class="facts">
+        <li>The U.S. and U.S.S.R. each have thousands of nuclear weapons.</li>
+        <li>Neither wants a direct war — but both want to look strong.</li>
+        <li>Allies and enemies are watching every move.</li>
+        <li>One wrong decision could start a war that ends millions of lives.</li>
+      </ul>
+      <p class="muted" style="margin-top:10px;">Leaders rarely get a "good" option — only trade-offs. Your job is to choose the <strong>least-bad</strong> path and explain why.</p>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(0)">← Back</button><button class="btn primary" onclick="go(2)">First crisis →</button></div>
+  </section>
+
+  <!-- 2 DECISION 1 -->
+  <section class="step">
+    <div class="card">
+      <div class="meter">Global tension <div class="mtrack"><i id="m1"></i></div><span id="m1v">40%</span></div>
+      <div class="ey">Crisis 1 · October 1962</div>
+      <h2>The Cuban Missile Crisis</h2>
+      <p class="muted">Spy planes find Soviet nuclear missiles in Cuba — 90 miles from Florida. The President asks for your recommendation.</p>
+      <div id="dec1"></div>
+      <div class="conseq" id="c1"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(1)">← Back</button><button class="btn primary" id="n1" disabled onclick="go(3)">Next crisis →</button></div>
+  </section>
+
+  <!-- 3 DECISION 2 -->
+  <section class="step">
+    <div class="card">
+      <div class="meter">Global tension <div class="mtrack"><i id="m2"></i></div><span id="m2v">40%</span></div>
+      <div class="ey">Crisis 2 · 1965</div>
+      <h2>Vietnam &amp; the Domino Theory</h2>
+      <p class="muted">Leaders fear that if Vietnam "falls" to communism, other countries will follow. What do you advise?</p>
+      <div id="dec2"></div>
+      <div class="conseq" id="c2"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(2)">← Back</button><button class="btn primary" id="n2" disabled onclick="go(4)">Write your memo →</button></div>
+  </section>
+
+  <!-- 4 MEMO -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Your product</div>
+      <h2>Advisory memo to the President</h2>
+      <p class="muted">Pick ONE of the crises. In a short memo, state your recommendation, the trade-offs, and why it's the least-bad option.</p>
+      <textarea id="resp" placeholder="TO: The President  /  FROM: (your name)  /  RE: my recommendation…"></textarea>
+      <div class="frames"><b>Sentence frames:</b> “I recommend that we…” · “The main trade-off is…” · “This is the least-bad option because…” · “If we do nothing, then…”</div>
+      <div class="saved" id="saved"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(3)">← Back</button><button class="btn primary" onclick="finish()">Finish →</button></div>
+  </section>
+
+  <!-- 5 DONE -->
+  <section class="step">
+    <div class="card done">
+      <div class="big">🏛️</div>
+      <h2>Memo submitted</h2>
+      <p class="muted">You weighed the options, led the decision, and defended your strategy — that's the Business &amp; Government lens.</p>
+      <ul class="checklist">
+        <li>✅ Analyzed costs, benefits, and consequences</li>
+        <li>✅ Made a decision under pressure</li>
+        <li>✅ Communicated a recommendation</li>
+      </ul>
+      <p class="muted" style="margin-top:14px;"><strong>B&amp;G careers that do this:</strong> policy analyst, lawyer, diplomat, campaign strategist, public administrator.</p>
+      <div class="row" style="justify-content:center;gap:12px;">
+        <button class="btn ghost" onclick="window.print()">🖨 Print / save my work</button>
+        <button class="btn primary" onclick="go(0)">↺ Start over</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const VOCAB=[
+ ["trade-off","Giving up one thing to gain another. Every choice has one."],
+ ["blockade","Using ships to stop supplies from reaching a country."],
+ ["escalation","When both sides keep raising the stakes, making things riskier."],
+ ["diplomacy","Solving conflict through talking and negotiation, not fighting."],
+ ["Domino Theory","The Cold War fear that if one country turned communist, neighbors would too."]
+];
+let tension=40;
+const DEC1=[
+ {h:"Invade Cuba immediately",cb:"Benefit: removes missiles fast. Cost: very high risk of nuclear war.",t:+45,
+  c:"You order an invasion. Soviet troops fire back. Within hours, both sides are at DEFCON 2 — the closest the world ever came to nuclear war. Extremely dangerous."},
+ {h:"Set up a naval blockade & negotiate",cb:"Benefit: shows strength but leaves room to talk. Cost: tense standoff for days.",t:-5,
+  c:"You 'quarantine' Cuba and open back-channel talks. After 13 tense days, the Soviets remove the missiles; the U.S. quietly removes missiles from Turkey. Crisis resolved — this is what really happened."},
+ {h:"Do nothing public",cb:"Benefit: avoids confrontation. Cost: missiles stay; you look weak to allies.",t:+20,
+  c:"The missiles remain 90 miles away. Allies question U.S. strength, and the political fallout is severe at home."}
+];
+const DEC2=[
+ {h:"Send combat troops",cb:"Benefit: shows resolve. Cost: a long, costly war with heavy losses.",t:+35,
+  c:"Hundreds of thousands of troops deploy. The war drags on for years with enormous casualties and deep division at home — close to what happened."},
+ {h:"Send advisors & aid only",cb:"Benefit: limited risk. Cost: may not be enough to change the outcome.",t:+10,
+  c:"You support local forces without a full invasion. The situation stays unstable, but U.S. losses are far lower."},
+ {h:"Negotiate and stay out",cb:"Benefit: avoids war. Cost: risk that the 'domino' fear comes true.",t:-5,
+  c:"You pursue a diplomatic settlement. Critics warn of falling dominoes, but no large-scale U.S. war begins."}
+];
+
+function meter(id,idv){document.getElementById(id).style.width=tension+"%";document.getElementById(idv).textContent=tension+"%";}
+function renderDec(opts,mountId,conseqId,nextId,mId,mvId){
+ const mount=document.getElementById(mountId);
+ opts.forEach((o,i)=>{const d=document.createElement("div");d.className="opt";
+  d.innerHTML="<h3>"+o.h+"</h3><div class='cb'>"+o.cb+"</div>";
+  d.onclick=()=>{
+   if(mount.dataset.done) return; mount.dataset.done="1";
+   [...mount.children].forEach(c=>{c.classList.add("dim");});
+   d.classList.remove("dim");d.classList.add("sel");
+   tension=Math.max(0,Math.min(100,tension+o.t));meter(mId,mvId);
+   const c=document.getElementById(conseqId);c.classList.add("show");c.innerHTML="<strong>What happens:</strong> "+o.c;
+   document.getElementById(nextId).disabled=false;
+  };
+  mount.appendChild(d);});
+}
+
+/* vocab */
+const vc=document.getElementById("vocab");
+VOCAB.forEach(v=>{const s=document.createElement("span");s.className="vchip";
+ s.innerHTML="<b>"+v[0]+"</b><small>"+v[1]+"</small>";s.onclick=()=>s.classList.toggle("open");vc.appendChild(s);});
+
+renderDec(DEC1,"dec1","c1","n1","m1","m1v");
+renderDec(DEC2,"dec2","c2","n2","m2","m2v");
+meter("m1","m1v");meter("m2","m2v");
+
+const resp=document.getElementById("resp");const KEY="otb_bsgv_resp";
+resp.value=localStorage.getItem(KEY)||"";
+resp.addEventListener("input",()=>{localStorage.setItem(KEY,resp.value);
+ const s=document.getElementById("saved");s.textContent="✓ Saved";setTimeout(()=>s.textContent="",1200);});
+
+const steps=document.querySelectorAll(".step");
+const names=["Mission brief","Background","Crisis 1","Crisis 2","Your memo","Complete"];
+const fill=document.getElementById("fill"),stepname=document.getElementById("stepname");
+function go(i){steps.forEach((s,n)=>s.classList.toggle("on",n===i));
+ fill.style.width=((i+1)/6*100)+"%";stepname.textContent="Step "+(i+1)+" of 6 · "+names[i];
+ meter("m1","m1v");meter("m2","m2v");window.scrollTo({top:0,behavior:"smooth"});}
+function finish(){if(resp.value.trim().length<10){alert("Write your advisory memo first 🙂");return;}go(5);}
+</script>
+</body>
+</html>

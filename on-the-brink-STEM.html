@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On the Brink — STEM Edition</title>
+<style>
+/* ===================== THEME (STEM = indigo) ===================== */
+:root{--navy:#0F172A;--navy2:#1E293B;--acc:#6366F1;--acc2:#818CF8;--ink:#0F172A;
+  --mute:#64748B;--line:#E2E8F0;--bg:#F1F5F9;--card:#FFFFFF;--good:#16A34A;--bad:#DC2626;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;}
+.app{max-width:880px;margin:0 auto;padding:0 16px 60px;}
+h1,h2,h3{line-height:1.2;}
+/* HEADER */
+header{background:var(--navy);color:#fff;border-radius:0 0 16px 16px;padding:20px 20px 16px;}
+.chip{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:12px;letter-spacing:2px;padding:4px 11px;border-radius:20px;}
+header h1{font-size:25px;margin:10px 0 4px;}
+header p{margin:0;color:#CBD5E1;font-size:15px;}
+.bar{height:8px;background:#334155;border-radius:6px;margin-top:14px;overflow:hidden;}
+.bar>i{display:block;height:100%;width:16%;background:var(--acc);border-radius:6px;transition:width .3s;}
+.stepname{font-size:12px;color:#94A3B8;margin-top:6px;letter-spacing:1px;}
+/* CARDS / STEPS */
+.step{display:none;animation:f .25s ease;}
+.step.on{display:block;}
+@keyframes f{from{opacity:0;transform:translateY(6px);}to{opacity:1;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);}
+h2{font-size:22px;margin:4px 0 8px;}
+.lead{font-size:16px;}
+.muted{color:var(--mute);}
+.ey{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--acc);text-transform:uppercase;}
+/* vocab */
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.vchip{background:#EEF0FF;color:#4338CA;border:1px solid #C7CBFF;border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer;}
+.vchip b{display:block;}
+.vchip small{display:none;color:#3730A3;font-weight:400;}
+.vchip.open small{display:block;margin-top:3px;}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:14px;height:210px;padding:10px 6px 0;border-bottom:2px solid var(--line);}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;}
+.bars{display:flex;gap:5px;align-items:flex-end;height:170px;}
+.b{width:20px;border-radius:5px 5px 0 0;}
+.b.us{background:var(--acc);} .b.su{background:#F43F5E;}
+.yr{font-size:12px;color:var(--mute);font-weight:700;}
+.legend{display:flex;gap:16px;font-size:13px;margin-top:10px;}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;}
+/* questions */
+.q{margin-top:16px;}
+.q p{font-weight:600;margin:0 0 8px;}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;margin-bottom:8px;font-size:15px;cursor:pointer;transition:.15s;}
+.opt:hover{border-color:var(--acc2);}
+.opt.correct{border-color:var(--good);background:#F0FDF4;}
+.opt.wrong{border-color:var(--bad);background:#FEF2F2;}
+.fb{font-size:14px;margin-top:4px;display:none;}
+.fb.show{display:block;}
+.fb.ok{color:var(--good);} .fb.no{color:var(--bad);}
+/* slider model */
+.slabel{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px;}
+input[type=range]{width:100%;accent-color:var(--acc);}
+.readout{margin-top:14px;border-radius:10px;padding:14px;font-weight:600;}
+.gauge{height:14px;border-radius:8px;background:#E2E8F0;overflow:hidden;margin:10px 0;}
+.gauge>i{display:block;height:100%;width:30%;background:linear-gradient(90deg,#16A34A,#F59E0B,#DC2626);transition:width .3s;}
+/* response */
+textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:15px;font-family:inherit;resize:vertical;}
+.frames{font-size:13.5px;color:var(--mute);margin-top:8px;}
+.frames b{color:var(--ink);}
+.saved{font-size:13px;color:var(--good);margin-top:6px;height:16px;}
+/* buttons */
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+.btn{border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;}
+.btn.primary{background:var(--acc);color:#fff;}
+.btn.primary:disabled{opacity:.4;cursor:not-allowed;}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);}
+.done{text-align:center;padding:10px 0;}
+.done .big{font-size:46px;}
+.checklist{text-align:left;max-width:520px;margin:14px auto 0;}
+.checklist li{margin-bottom:6px;}
+@media(max-width:560px){.b{width:15px;}.bars{height:140px;}.chart{height:180px;}}
+@media print{header,.row,.vchip small{display:block;}.btn{display:none;}.step{display:block!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="chip">STEM LENS</span>
+    <h1>On the Brink — Run the Data</h1>
+    <p>Cold War decisions, through a STEM lens: read the data, model the risk, and back your call with evidence.</p>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stepname" id="stepname">Step 1 of 6 · Mission brief</div>
+  </header>
+
+  <!-- STEP 0: BRIEF -->
+  <section class="step on">
+    <div class="card">
+      <div class="ey">Mission brief</div>
+      <h2>Cold War by the numbers</h2>
+      <p class="lead">From 1949 to 1991, the U.S. and the Soviet Union avoided direct war but raced to build weapons. A STEM thinker asks: <strong>what does the data show, and what's the smartest move?</strong></p>
+      <p class="muted">Your job: analyze the arms-race data, model how building more weapons changes the risk, and write an evidence-based recommendation.</p>
+      <div class="ey" style="margin-top:14px;">Key words — tap to define</div>
+      <div class="vocab" id="vocab"></div>
+    </div>
+    <div class="row"><span></span><button class="btn primary" onclick="go(1)">Start →</button></div>
+  </section>
+
+  <!-- STEP 1: DATA -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">The data</div>
+      <h2>Nuclear stockpiles, 1950–1965</h2>
+      <p class="muted">Approximate number of nuclear warheads each side held. Look for the pattern.</p>
+      <div class="chart" id="chart"></div>
+      <div class="legend"><span><i style="background:#6366F1"></i>United States</span><span><i style="background:#F43F5E"></i>Soviet Union</span></div>
+      <p class="muted" style="margin-top:12px;">Notice: both sides kept building — even when one was already far ahead. This race was called <strong>escalation</strong>.</p>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(0)">← Back</button><button class="btn primary" onclick="go(2)">Next →</button></div>
+  </section>
+
+  <!-- STEP 2: DATA QUESTIONS -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Read the data</div>
+      <h2>What does the data show?</h2>
+      <div id="quiz"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(1)">← Back</button><button class="btn primary" id="q-next" disabled onclick="go(3)">Next →</button></div>
+  </section>
+
+  <!-- STEP 3: MODEL -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Model the risk</div>
+      <h2>If you were in charge…</h2>
+      <p class="muted">Move the slider to choose how many new missiles to build. Watch how the other side responds and how the danger changes.</p>
+      <div class="slabel"><span>Missiles you build</span><span id="mval">20</span></div>
+      <input type="range" id="missiles" min="0" max="100" value="20" oninput="model()">
+      <div class="gauge"><i id="risk"></i></div>
+      <div class="readout" id="readout"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(2)">← Back</button><button class="btn primary" onclick="go(4)">Next →</button></div>
+  </section>
+
+  <!-- STEP 4: RECOMMENDATION -->
+  <section class="step">
+    <div class="card">
+      <div class="ey">Your product</div>
+      <h2>Evidence-based recommendation</h2>
+      <p class="muted">Using the data and your model, write a recommendation: should a leader keep building weapons, hold steady, or cut back? Use evidence.</p>
+      <textarea id="resp" placeholder="Write 3–5 sentences. Use a number from the data."></textarea>
+      <div class="frames"><b>Sentence frames:</b> “The data shows that…” · “When I built more missiles, the risk…” · “Based on this evidence, I recommend… because…”</div>
+      <div class="saved" id="saved"></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="go(3)">← Back</button><button class="btn primary" onclick="finish()">Finish →</button></div>
+  </section>
+
+  <!-- STEP 5: DONE -->
+  <section class="step">
+    <div class="card done">
+      <div class="big">📈</div>
+      <h2>Recommendation logged</h2>
+      <p class="muted">You read the data, modeled the risk, and made an evidence-based call — that's the STEM lens.</p>
+      <ul class="checklist">
+        <li>✅ Analyzed real arms-race data</li>
+        <li>✅ Modeled how escalation changes risk</li>
+        <li>✅ Backed a decision with evidence</li>
+      </ul>
+      <p class="muted" style="margin-top:14px;"><strong>STEM careers that do this:</strong> data analyst, systems engineer, policy analyst, operations researcher.</p>
+      <div class="row" style="justify-content:center;gap:12px;">
+        <button class="btn ghost" onclick="window.print()">🖨 Print / save my work</button>
+        <button class="btn primary" onclick="go(0)">↺ Start over</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== DATA ===== */
+const VOCAB=[
+ ["deterrence","Stopping an enemy from attacking by being too strong to beat."],
+ ["stockpile","The total supply of weapons a country has stored."],
+ ["escalation","When both sides keep increasing — making things bigger and riskier."],
+ ["evidence","Facts or data used to support a claim."],
+ ["model","A simple version of a real system used to predict what might happen."]
+];
+const STOCK=[ // year, US, USSR (approx warheads)
+ ["1950",300,5],["1955",2400,200],["1960",18600,1600],["1965",31000,6100]
+];
+const QS=[
+ {q:"Between 1950 and 1965, the U.S. stockpile…",a:["Stayed about the same","Grew by a huge amount","Shrank to almost zero"],c:1,
+  ok:"Right — it jumped from ~300 to ~31,000 warheads.",no:"Look again at the bars — the U.S. bars grow sharply."},
+ {q:"In 1960, who held more warheads?",a:["The Soviet Union","About equal","The United States"],c:2,
+  ok:"Correct — the U.S. led ~18,600 to ~1,600.",no:"Compare the 1960 bars — the indigo (U.S.) bar is much taller."},
+ {q:"What pattern does the data show over time?",a:["One side stops building","Both sides keep building — escalation","Both sides disarm"],c:1,
+  ok:"Yes — even with a big lead, both kept building. That's escalation.",no:"Both bars keep rising each year — that's the key pattern."}
+];
+
+/* ===== STATE ===== */
+let step=0, answered=0;
+const KEY="otb_stem_resp";
+const fill=document.getElementById("fill"), stepname=document.getElementById("stepname");
+const names=["Mission brief","The data","Read the data","Model the risk","Your product","Complete"];
+
+/* ===== VOCAB ===== */
+const vc=document.getElementById("vocab");
+VOCAB.forEach(v=>{const s=document.createElement("span");s.className="vchip";
+ s.innerHTML="<b>"+v[0]+"</b><small>"+v[1]+"</small>";
+ s.onclick=()=>s.classList.toggle("open");vc.appendChild(s);});
+
+/* ===== CHART ===== */
+const chart=document.getElementById("chart");
+const max=31000;
+STOCK.forEach(d=>{const col=document.createElement("div");col.className="col";
+ col.innerHTML='<div class="bars"><div class="b us" style="height:'+(d[1]/max*100)+'%" title="US '+d[1].toLocaleString()+'"></div>'+
+ '<div class="b su" style="height:'+(d[2]/max*100)+'%" title="USSR '+d[2].toLocaleString()+'"></div></div><div class="yr">'+d[0]+'</div>';
+ chart.appendChild(col);});
+
+/* ===== QUIZ ===== */
+const quiz=document.getElementById("quiz");
+QS.forEach((item,qi)=>{
+ const wrap=document.createElement("div");wrap.className="q";
+ let html='<p>'+(qi+1)+'. '+item.q+'</p>';
+ item.a.forEach((opt,oi)=>{html+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+opt+'</button>';});
+ html+='<div class="fb" id="fb'+qi+'"></div>';
+ wrap.innerHTML=html;quiz.appendChild(wrap);
+});
+quiz.addEventListener("click",e=>{
+ const b=e.target.closest(".opt"); if(!b) return;
+ const qi=+b.dataset.q, oi=+b.dataset.o, item=QS[qi];
+ const sib=quiz.querySelectorAll('.opt[data-q="'+qi+'"]');
+ if([...sib].some(x=>x.classList.contains("correct"))) return; // already answered
+ const fb=document.getElementById("fb"+qi); fb.classList.add("show");
+ if(oi===item.c){b.classList.add("correct");fb.textContent="✓ "+item.ok;fb.className="fb show ok";answered++;}
+ else{b.classList.add("wrong");fb.textContent="✗ "+item.no;fb.className="fb show no";
+   sib[item.c].classList.add("correct");answered++;}
+ sib.forEach(x=>x.disabled=true);
+ if(answered>=QS.length) document.getElementById("q-next").disabled=false;
+});
+
+/* ===== MODEL ===== */
+function model(){
+ const m=+document.getElementById("missiles").value;
+ document.getElementById("mval").textContent=m;
+ const enemy=Math.round(m*0.85+5); // they respond
+ const risk=Math.min(100,Math.round(m*0.8+enemy*0.4));
+ document.getElementById("risk").style.width=risk+"%";
+ const r=document.getElementById("readout");
+ let msg,bg;
+ if(risk<35){msg="Low tension. The other side builds "+enemy+" in response, but danger stays manageable.";bg="#F0FDF4";}
+ else if(risk<70){msg="Rising tension. They match you with ~"+enemy+" missiles. Each side feels less safe.";bg="#FEFCE8";}
+ else{msg="Dangerous. They build ~"+enemy+" too. More weapons did NOT make you safer — risk is near the brink.";bg="#FEF2F2";}
+ r.style.background=bg;r.textContent="Risk: "+risk+"%. "+msg;
+}
+
+/* ===== RESPONSE SAVE ===== */
+const resp=document.getElementById("resp");
+resp.value=localStorage.getItem(KEY)||"";
+resp.addEventListener("input",()=>{localStorage.setItem(KEY,resp.value);
+ const s=document.getElementById("saved");s.textContent="✓ Saved";setTimeout(()=>s.textContent="",1200);});
+
+/* ===== NAV ===== */
+const steps=document.querySelectorAll(".step");
+function go(i){step=i;steps.forEach((s,n)=>s.classList.toggle("on",n===i));
+ fill.style.width=((i+1)/6*100)+"%";stepname.textContent="Step "+(i+1)+" of 6 · "+names[i];
+ window.scrollTo({top:0,behavior:"smooth"});}
+function finish(){if(resp.value.trim().length<10){alert("Write a few sentences for your recommendation first 🙂");return;}go(5);}
+model();
+</script>
+</body>
+</html>
